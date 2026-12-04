@@ -249,4 +249,62 @@ public class MiListaEnlazada
         }
         return listaPrimos;
     }
+    //Métodos de Búsqueda
+    //metodo 11: BusquedaSecuencial.
+    public int BusquedaSecuencial(int valor)
+    {
+        Nodo actual = this._inicio;
+        int posicion = 0;
+
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                return posicion;
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1; // Valor no encontrado
+    }
+
+    //metodo 12: BusquedaSecuencialMejorada.
+    public int UltimasComparaciones { get; private set; }
+    public int BusquedaSecuencial(int valor)
+    {
+        Nodo actual = this._inicio;
+        int posicion = 0;
+        this.UltimasComparaciones = 0; // Reinicia el contador de comparaciones
+
+        while (actual != null)
+        {
+            this.UltimasComparaciones++; // Incrementa el contador de comparaciones
+
+            if (actual.Dato == valor)
+            {
+                return posicion;
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return -1; // Valor no encontrado
+    }
+
+    //metodo 13: BuscarTodos
+    public MiListaEnlazada BuscarTodos(int valor)
+    {
+        MiListaEnlazada listaResultados = new MiListaEnlazada();
+        Nodo actual = this._inicio;
+        int posicion = 0;
+        while (actual != null)
+        {
+            if (actual.Dato == valor)
+            {
+                listaResultados.Agregar(posicion);
+            }
+            actual = actual.Siguiente;
+            posicion++;
+        }
+        return listaResultados;
+    }
 }
